@@ -28,7 +28,7 @@ jobs:
 
       - name: Restore fetch metadata cache
         id: fetch-meta-cache
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: cmd/genholidays/.cache/fetch-metadata.json
           key: holiday-fetch-metadata-${{ runner.os }}-${{ github.run_id }}
@@ -43,7 +43,7 @@ jobs:
 
       - name: Save fetch metadata cache
         if: always()
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: cmd/genholidays/.cache/fetch-metadata.json
           key: ${{ steps.fetch-meta-cache.outputs.cache-primary-key }}
